@@ -1,8 +1,8 @@
 from flask import Blueprint, jsonify, request
 from src.models.products import Products
-products_bp = Blueprint('products', __name__)
+products_bp = Blueprint('products_v1', __name__, url_prefix='/api/v1')
 
-@products_bp.route('/products', methods=['GET'])
+@products_bp.route('/products', methods=['GET'],)
 def get_products():    
     products = Products.get()
     return jsonify([{

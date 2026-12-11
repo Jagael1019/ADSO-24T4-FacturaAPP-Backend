@@ -1,0 +1,50 @@
+[1mdiff --git a/src/__init__.py b/src/__init__.py[m
+[1mindex e69de29..139597f 100644[m
+[1m--- a/src/__init__.py[m
+[1m+++ b/src/__init__.py[m
+[36m@@ -0,0 +1,2 @@[m
+[32m+[m
+[32m+[m
+[1mdiff --git a/src/app.py b/src/app.py[m
+[1mindex 05b70ea..8926b0d 100644[m
+[1m--- a/src/app.py[m
+[1m+++ b/src/app.py[m
+[36m@@ -2,18 +2,22 @@[m [mfrom flask import Flask[m
+ from src.models import Base, engine[m
+ from src.models.categories import Categories[m
+ from src.models.products import Products[m
+[31m-from src.routes.products_routes import products_bp[m
+[32m+[m
+[32m+[m[32mfrom src.routes import register_routes[m
+[32m+[m
+ [m
+ app = Flask(__name__)[m
+ [m
+[31m-app.register_blueprint(products_bp)[m
+[32m+[m[32mregister_routes(app)[m
+ [m
+ Base.metadata.create_all(engine)[m
+ [m
+ [m
+ @app.route('/')[m
+[31m-def hello_world():[m
+[31m-    return 'Hello, World!'[m
+[32m+[m[32mdef health():[m
+[32m+[m[32m    return {[m
+[32m+[m[32m        'success': True,[m
+[32m+[m[32m        'message': 'API is running'}[m
+ [m
+ [m
+ if __name__ == '__main__':[m
+[1mdiff --git a/src/routes/__init__.py b/src/routes/__init__.py[m
+[1mindex e69de29..eac6ee7 100644[m
+[1m--- a/src/routes/__init__.py[m
+[1m+++ b/src/routes/__init__.py[m
+[36m@@ -0,0 +1,7 @@[m
+[32m+[m[32mfrom src.routes.V1.products_routes import products_bp[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef register_routes(app):[m
+[32m+[m[32m    app.register_blueprint(products_bp)[m
+[32m+[m
+[32m+[m
