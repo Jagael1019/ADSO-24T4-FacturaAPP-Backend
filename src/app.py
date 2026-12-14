@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from flask import Flask
 from src.models import Base, engine
 from src.models.categories import Categories
@@ -14,3 +15,6 @@ Base.metadata.create_all(engine)
 @app.route('/')
 def health(): return {'success':True,'message':'API is running'}
 if __name__=='__main__': app.run(debug=True)
+=======
+print ("Hola mundo")
+>>>>>>> 2ec35e01323156b8d978626440293edd99ae2b5c
